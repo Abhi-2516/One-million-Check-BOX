@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>1M Checkbox Grid - Real-Time Distributed App</title>
+    <!-- Google Fonts for premium typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="glass-header">
+        <div class="logo">
+          <h1>1M Checkboxes</h1>
+          <span class="badge" id="connection-status">Connecting...</span>
+        </div>
+        
+        <div class="controls">
+            <span id="rate-limit-warning" class="hidden">Rate Limit Exceeded</span>
+            <div id="user-info" class="hidden">
+                <img id="user-avatar" src="" alt="Avatar" />
+                <span id="username">User</span>
+                <button id="logout-btn" class="btn secondary">Logout</button>
+            </div>
+            <div id="auth-container">
+                <a href="http://localhost:3000/auth/github" class="btn primary">Login with GitHub</a>
+                <a href="http://localhost:3000/auth/mock-login" class="btn secondary" style="margin-left: 8px;" title="For local testing without OAuth">Mock Login</a>
+            </div>
+        </div>
+      </header>
+
+      <main class="grid-container">
+        <div id="loading-overlay" class="overlay">
+          <div class="spinner"></div>
+          <p>Loading 1,000,000 Checkboxes...</p>
+        </div>
+        <canvas id="grid-canvas"></canvas>
+        <div class="controls-overlay">
+          <p class="hint">Scroll to Zoom • Click & Drag to Pan • Click to Toggle</p>
+          <div class="zoom-controls">
+            <button id="zoom-in">+</button>
+            <button id="zoom-out">-</button>
+            <button id="reset-view">Reset</button>
+          </div>
+        </div>
+      </main>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
